@@ -13,4 +13,12 @@ and the result array is returned. In case `B` `insert` is called with 2 argument
 ```
 In Typescript you can define only one type of return function, where in case `C` and `D` two types are necessary to describe the returned binary function properly.
 
-The solution is to define the possible types of this returned function with an interface. 
+A possible solution is to define the returned function with an interface. 
+```typescript
+    R.insert(index: number, elt: any, list: any[]): any[];
+    R.insert(index: number, elt: any): (list: any[]) => any[];
+    R.insert(index: number): {
+        (elt: any, list: any[]): any[];
+        (elt: any): (list: any[]) => any[];
+    }
+```
