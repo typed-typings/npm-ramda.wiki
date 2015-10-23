@@ -18,7 +18,10 @@ A possible solution is to define the returned function with an interface.
     R.insert(index: number, elt: any, list: any[]): any[];
     R.insert(index: number, elt: any): (list: any[]) => any[];
     R.insert(index: number): {
-        (elt: any, list: any[]): any[];
-        (elt: any): (list: any[]) => any[];
+        (elt: any, list: any[]): any[];     // <= returns a binary function
+        (elt: any): (list: any[]) => any[]; // <= returns a unary function that returns another unary function
     }
 ```
+For a ternary function like `insert` this works, but as the number of arguments increases the number of combinations of returned curried function increases too. Luckaly most functions in Ramda don't have more than three arguments.
+
+A bit more of experimenting needs to be done, but this approach seems a solution to a long standing problem in typing Ramda in Typescript.
